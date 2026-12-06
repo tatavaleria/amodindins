@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Amodindins | Laboratorio de Seguranca</title>
+<title>Amodindins | Laboratório de Segurança</title>
 
 <style>
 :root {
@@ -15,9 +15,7 @@
   --oliva: #89963C;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,17 +25,17 @@ body {
 }
 
 .container {
-  max-width: 560px;
-  margin: 40px auto;
+  max-width: 600px;
+  margin: 35px auto;
   padding: 20px;
 }
 
-.marca {
+header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
-.marca h1 {
+h1 {
   font-family: Georgia, serif;
   color: var(--vinho);
   font-size: 32px;
@@ -53,28 +51,70 @@ body {
 .painel {
   background: white;
   border: 1px solid #E6DFD4;
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 25px;
+  margin-bottom: 20px;
   box-shadow: 0 8px 24px #00000008;
-}
-
-.aviso {
-  background: #FFF1D8;
-  color: #805A19;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 13px;
-  text-align: center;
 }
 
 h2 {
   font-family: Georgia, serif;
   color: var(--vinho);
+  margin-top: 10px;
 }
 
-.pedido {
-  background: var(--creme);
+.aviso, .mensagem {
   border-radius: 12px;
+  padding: 17px;
+  margin: 15px 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.aviso {
+  background: #FFF1D8;
+  color: #805A19;
+  text-align: center;
+}
+
+.mensagem {
+  background: #F2F1EE;
+  color: #665D56;
+}
+
+.sucesso {
+  background: #EAF0D9;
+  color: #526320;
+}
+
+.erro {
+  background: #FCE5E5;
+  color: #AD3038;
+}
+
+.info {
+  background: #E2F1F3;
+  color: #367B86;
+}
+
+.titulo-msg {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.icone {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.dados {
+  background: var(--creme);
+  border-radius: 14px;
   padding: 18px;
   margin: 20px 0;
 }
@@ -82,8 +122,8 @@ h2 {
 .linha {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  padding: 8px 0;
+  gap: 15px;
+  padding: 9px 0;
 }
 
 .total {
@@ -104,22 +144,27 @@ label {
 
 input, textarea {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   background: #FFFCF8;
   border: 1px solid #D9D0C7;
-  border-radius: 9px;
+  border-radius: 10px;
   font: inherit;
 }
 
 textarea {
   resize: vertical;
-  min-height: 75px;
+  min-height: 80px;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid var(--turquesa);
+  outline-offset: 2px;
 }
 
 button {
   width: 100%;
   border: 0;
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 15px;
   margin-top: 20px;
   background: var(--vinho);
@@ -134,35 +179,19 @@ button:disabled {
   cursor: not-allowed;
 }
 
-#sessao, #resultado {
-  border-radius: 10px;
-  padding: 15px;
-  margin: 15px 0;
-  background: #F1F1F1;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.sucesso {
-  background: #EAF0D9 !important;
-  color: #526320;
-}
-
-.erro {
-  background: #FCE5E5 !important;
-  color: #AD3038;
-}
+a { color: #367B86; }
 
 footer {
   text-align: center;
-  font-size: 12px;
   color: #766E65;
-  margin-top: 25px;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-a {
-  color: #367B86;
+@media(max-width: 480px) {
+  .container { padding: 14px; }
+  .painel { padding: 18px; }
+  h1 { font-size: 27px; }
 }
 </style>
 </head>
@@ -170,90 +199,106 @@ a {
 <body>
 <main class="container">
 
-  <header class="marca">
-    <div style="font-size:36px">🍒</div>
-    <h1>Amodindins Gourmet</h1>
-    <div class="subtitulo">
-      LABORATÓRIO DE SEGURANÇA 3.0
-    </div>
-  </header>
+<header>
+  <h1>Amodindins Gourmet</h1>
+  <div class="subtitulo">
+    LABORATÓRIO DE SEGURANÇA 3.0
+  </div>
+</header>
 
-  <section class="painel">
+<div class="aviso">
+  Ambiente temporário — operações fictícias
+</div>
 
-    <div class="aviso">
-      Ambiente temporário — apenas pedido fictício
-    </div>
+<div id="sessao" class="mensagem info" role="status">
+  Verificando sua sessão...
+</div>
 
-    <div id="sessao">
-      Verificando sessão administrativa...
-    </div>
+<section class="painel">
 
-    <h2>Confirmação de cancelamento</h2>
+  <h2>Cancelamento de pedido</h2>
 
-    <div class="pedido">
-      <div class="linha">
-        <span>Pedido fictício</span>
-        <strong>#0008</strong>
-      </div>
+  <div id="cancelamento" class="mensagem" role="status">
+    Conferindo pedido nº 0008...
+  </div>
 
-      <div class="linha">
-        <span>Produto</span>
-        <strong>Beijinho</strong>
-      </div>
+</section>
 
-      <div class="linha">
-        <span>Quantidade</span>
-        <strong>5 unidades</strong>
-      </div>
+<section class="painel">
 
-      <div class="linha total">
-        <span>Total</span>
-        <span>R$ 65,00</span>
-      </div>
+  <h2>Estorno de pagamento</h2>
+
+  <div class="dados">
+
+    <div class="linha">
+      <span>Pedido fictício</span>
+      <strong>#0009</strong>
     </div>
 
-    <form id="formulario" autocomplete="off">
-
-      <label for="motivo">
-        Motivo do cancelamento
-      </label>
-
-      <textarea id="motivo" maxlength="1000" required>Teste interno de seguranca</textarea>
-
-      <label for="senha">
-        Confirme sua senha
-      </label>
-
-      <input
-        id="senha"
-        type="password"
-        autocomplete="off"
-        required
-        disabled
-      >
-
-      <button id="botao" type="submit" disabled>
-        Testar autorização
-      </button>
-
-    </form>
-
-    <h3>Resultado do teste</h3>
-
-    <div id="resultado" role="status">
-      Aguardando execução...
+    <div class="linha">
+      <span>Forma de pagamento</span>
+      <strong>Pix</strong>
     </div>
 
-    <a href="/admin">
-      Voltar ao painel administrativo
-    </a>
+    <div class="linha">
+      <span>Valor do pedido</span>
+      <strong>R$ 65,00</strong>
+    </div>
 
-  </section>
+    <div class="linha">
+      <span>Saldo inicial a receber</span>
+      <strong>R$ 35,00</strong>
+    </div>
 
-  <footer>
-    Amodindins Gourmet 3.0<br>
-    Ambiente exclusivo de validação
-  </footer>
+    <div class="linha total">
+      <span>Valor do estorno</span>
+      <span>R$ 30,00</span>
+    </div>
+
+  </div>
+
+  <form id="formulario" autocomplete="off">
+
+    <label for="motivo">
+      Motivo do estorno
+    </label>
+
+    <textarea id="motivo" maxlength="1000" required>Teste interno de estorno</textarea>
+
+    <label for="senha">
+      Confirme sua senha
+    </label>
+
+    <input
+      id="senha"
+      type="password"
+      autocomplete="off"
+      required
+      disabled
+    >
+
+    <button id="botao" type="submit" disabled>
+      Testar estorno
+    </button>
+
+  </form>
+
+  <h3>Resultado do teste</h3>
+
+  <div id="resultado" class="mensagem" role="status">
+    Aguardando execução...
+  </div>
+
+  <a href="/admin">
+    Voltar ao painel administrativo
+  </a>
+
+</section>
+
+<footer>
+  Amodindins Gourmet 3.0<br>
+  Ambiente exclusivo de validação
+</footer>
 
 </main>
 
@@ -266,10 +311,16 @@ const URL_SB =
   "https://glicgiliiyfntexyrjak.supabase.co";
 
 const CHAVE =
-  "sb_publishable_ghDHaf99KTnQnlkfw75njw_168ETNsU";
+  "sb_publishable_ghDHaf99KTnQn1kfw75njw_168ETNsU";
 
-const PEDIDO_TESTE =
+const PEDIDO_CANCELADO =
   "26dce19c-3694-4baa-b10d-7f64b5394163";
+
+const PEDIDO_ESTORNO =
+  "7b05d4e0-df7f-4a60-a90d-eaa67771fe85";
+
+const PAGAMENTO_TESTE =
+  "0d514049-69ba-4bc5-a569-04cf3f98fcd9";
 
 const $ = id => document.getElementById(id);
 
@@ -277,20 +328,68 @@ let db;
 let autorizado = false;
 let concluido = false;
 
-function mostrar(id, mensagem, classe = "") {
-  $(id).textContent = mensagem;
-  $(id).className = classe;
+function mensagem(id, tipo, titulo, texto) {
+
+  const el = $(id);
+
+  el.className = "mensagem " + tipo;
+  el.replaceChildren();
+
+  const cabecalho = document.createElement("div");
+  cabecalho.className = "titulo-msg";
+
+  const svg = document.createElementNS(
+    "http://www.w3.org/2000/svg", "svg"
+  );
+
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("class", "icone");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS(
+    "http://www.w3.org/2000/svg", "path"
+  );
+
+  const desenhos = {
+    sucesso:
+      "M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z M9 12l2 2 4-4",
+    erro:
+      "M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z M12 8v5 M12 16h.01",
+    info:
+      "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 11v5 M12 8h.01"
+  };
+
+  path.setAttribute(
+    "d", desenhos[tipo] || desenhos.info
+  );
+
+  svg.appendChild(path);
+  cabecalho.appendChild(svg);
+
+  const nome = document.createElement("span");
+  nome.textContent = titulo;
+
+  cabecalho.appendChild(nome);
+  el.appendChild(cabecalho);
+
+  const descricao = document.createElement("div");
+  descricao.textContent = texto;
+
+  el.appendChild(descricao);
 }
 
 async function verificarSessao() {
 
-  if (location.origin !==
-      "https://amodindins.pages.dev") {
-    throw new Error("Endereco nao autorizado.");
-  }
-
-  if (!CHAVE.startsWith("sb_publishable_")) {
-    throw new Error("Chave publica nao configurada.");
+  if (
+    location.origin !==
+    "https://amodindins.pages.dev"
+  ) {
+    throw new Error("Endereço não autorizado.");
   }
 
   db = createClient(URL_SB, CHAVE);
@@ -304,41 +403,99 @@ async function verificarSessao() {
     );
   }
 
+  const { data: cancelado, error: erroCancelado } =
+    await db.from("pedidos")
+      .select("status,observacoes")
+      .eq("id", PEDIDO_CANCELADO)
+      .single();
+
+  if (
+    !erroCancelado &&
+    cancelado?.status === "cancelado" &&
+    cancelado.observacoes ===
+      "TESTE INTERNO 3.0 - NAO PRODUZIR"
+  ) {
+
+    mensagem(
+      "cancelamento",
+      "sucesso",
+      "Cancelamento aprovado!",
+      "Pedido nº 0008 cancelado. Teste concluído."
+    );
+
+  } else {
+
+    mensagem(
+      "cancelamento",
+      "info",
+      "Conferência necessária",
+      "Não foi possível confirmar o teste anterior."
+    );
+  }
+
   const { data: pedido, error: erroPedido } =
-    await db
-      .from("pedidos")
-      .select("id,status,observacoes")
-      .eq("id", PEDIDO_TESTE)
+    await db.from("pedidos")
+      .select("id,numero,observacoes")
+      .eq("id", PEDIDO_ESTORNO)
       .single();
 
   if (
     erroPedido ||
     !pedido ||
     pedido.observacoes !==
-      "TESTE INTERNO 3.0 - NAO PRODUZIR"
+      "TESTE INTERNO 3.0 - ESTORNO"
   ) {
     throw new Error(
-      "Acesso negado ou pedido de teste indisponivel."
+      "Pedido de teste indisponível."
+    );
+  }
+
+  const { data: pagamento, error: erroPagamento } =
+    await db.from("pedido_pagamentos")
+      .select("id,pedido_id,valor,status,observacoes")
+      .eq("id", PAGAMENTO_TESTE)
+      .single();
+
+  if (
+    erroPagamento ||
+    !pagamento ||
+    pagamento.pedido_id !== PEDIDO_ESTORNO ||
+    Number(pagamento.valor) !== 30 ||
+    pagamento.observacoes !==
+      "Pagamento ficticio para teste"
+  ) {
+    throw new Error(
+      "Pagamento de teste indisponível."
     );
   }
 
   autorizado = true;
 
-  mostrar(
+  mensagem(
     "sessao",
-    "Sessao validada. Pedido de teste localizado.",
-    "sucesso"
+    "sucesso",
+    "Sessão validada!",
+    "Pagamento fictício localizado com segurança."
   );
 
-  if (pedido.status === "cancelado") {
+  if (pagamento.status === "estornado") {
+
     concluido = true;
 
-    mostrar(
+    mensagem(
       "resultado",
-      "O pedido de teste ja foi cancelado."
+      "sucesso",
+      "Estorno já registrado",
+      "Confira o financeiro e a auditoria."
     );
 
     return;
+  }
+
+  if (pagamento.status !== "confirmado") {
+    throw new Error(
+      "Pagamento não disponível para estorno."
+    );
   }
 
   $("senha").disabled = false;
@@ -355,9 +512,15 @@ $("formulario").addEventListener(
 
     $("botao").disabled = true;
 
-    mostrar(
+    const senha = $("senha").value;
+    $("senha").value = "";
+    $("senha").disabled = true;
+
+    mensagem(
       "resultado",
-      "Verificando autorizacao..."
+      "info",
+      "Verificando autorização...",
+      "Aguarde a validação de segurança."
     );
 
     try {
@@ -366,7 +529,7 @@ $("formulario").addEventListener(
         await db.auth.getSession();
 
       if (error || !session) {
-        throw new Error("Sessao expirada.");
+        throw new Error("Sessão expirada.");
       }
 
       const resposta = await fetch(
@@ -383,15 +546,13 @@ $("formulario").addEventListener(
           },
 
           body: JSON.stringify({
-            operacao: "cancelar_pedido",
-            registro_id: PEDIDO_TESTE,
+            operacao: "estornar_pagamento",
+            registro_id: PAGAMENTO_TESTE,
             motivo: $("motivo").value.trim(),
-            senha: $("senha").value
+            senha: senha
           })
         }
       );
-
-      $("senha").value = "";
 
       const dados = await resposta.json();
 
@@ -399,30 +560,31 @@ $("formulario").addEventListener(
 
         concluido = true;
 
-        mostrar(
+        mensagem(
           "resultado",
-          "SUCESSO!\nCancelamento autorizado.\n" +
-          "Vamos conferir o registro de auditoria.",
-          "sucesso"
+          "sucesso",
+          "Estorno autorizado!",
+          "Vamos conferir a atualização financeira e o registro de auditoria."
         );
 
       } else {
 
-        mostrar(
+        mensagem(
           "resultado",
-          "HTTP " + resposta.status + "\n" +
-          (dados.erro || "Solicitacao recusada."),
-          "erro"
+          "erro",
+          "Operação não autorizada",
+          "HTTP " + resposta.status + " — " +
+          (dados.erro || "Solicitação recusada.")
         );
-
       }
 
     } catch {
 
-      mostrar(
+      mensagem(
         "resultado",
-        "Nao foi possivel concluir o teste.",
-        "erro"
+        "erro",
+        "Não foi possível concluir",
+        "Confira a sessão e o registro no banco antes de tentar novamente."
       );
 
     } finally {
@@ -437,10 +599,16 @@ $("formulario").addEventListener(
 
 verificarSessao().catch(erro => {
 
-  mostrar(
+  autorizado = false;
+
+  $("senha").disabled = true;
+  $("botao").disabled = true;
+
+  mensagem(
     "sessao",
-    erro.message,
-    "erro"
+    "erro",
+    "Acesso não autorizado",
+    erro.message
   );
 
 });
