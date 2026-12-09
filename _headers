@@ -1,0 +1,23 @@
+/admin
+  Cache-Control: no-store
+
+/admin.html
+  Cache-Control: no-store
+
+/teste
+  Cache-Control: no-store
+
+/teste.html
+  Cache-Control: no-store
+
+/permissoes-teste
+  Cache-Control: no-store
+
+/permissoes-teste.html
+  Cache-Control: no-store
+
+/seguranca-teste
+  Cache-Control: no-store
+
+/seguranca-teste.html
+  Cache-Control: no-store
